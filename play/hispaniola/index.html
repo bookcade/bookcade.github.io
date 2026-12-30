@@ -46,6 +46,9 @@ canvas{display:block;width:100%;height:100%}
 .lv small{font-size:9px;color:#ffcf4a;min-height:10px;line-height:1}
 .lv.on{background:#ffcf4a;color:#15172b}.lv.on small{color:#15172b}
 .lv:disabled{opacity:.35;cursor:default}
+  .readcta{display:block;font-size:18px;padding:15px 26px;margin:2px auto 12px;max-width:280px;text-align:center;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:readpulse 2.4s ease-in-out 1.2s 2}
+  @keyframes readpulse{50%{transform:scale(1.05)}}
+  @media (prefers-reduced-motion:reduce){.readcta{animation:none}}
 </style>
 </head>
 <body class="shared">
@@ -65,13 +68,13 @@ canvas{display:block;width:100%;height:100%}
         <h3>Treasure Island</h3>
         <p>A boy, a map and a ship full of pirates. This game is a scene from Chapter 26.</p>
         <div class="btns">
-          <a class="btn pri" id="readB" href="https://www.gutenberg.org/ebooks/120" target="_blank" rel="noopener">Read the book free</a>
+          <a class="btn out" id="readB" href="https://www.gutenberg.org/ebooks/120" target="_blank" rel="noopener">Read the whole book free</a>
           <button class="btn out" id="shareB">Share this game</button>
         </div>
         <div class="note" id="shareNote"></div>
       </div>
     </div>
-    <div class="card more">More scenes from great books are coming. <a href="../../#shelf">See the shelf</a></div>
+    <div class="card more">More scenes from great books are coming. <a href="../../">Back to Bookcade</a></div>
   </div>
 </div>
 <script src="game.js"></script>
