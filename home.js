@@ -44,3 +44,16 @@
     navigator.clipboard.writeText(url).then(function () { note.textContent = 'Link copied'; }, function () { note.textContent = url; });
   });
 })();
+
+// author email: posts to the Google Form in the background, then thanks them. No data is kept on this site.
+(() => {
+  const f = document.querySelector('.authors-form'); if (!f) return;
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); const inp = f.querySelector('input'), v = inp.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { f.classList.add('bad'); inp.focus(); return; }
+    f.classList.remove('bad'); const btn = f.querySelector('button'); btn.disabled = true;
+    const body = new FormData(); body.append(f.dataset.field, v);
+    try { await fetch(f.dataset.action, { method: 'POST', mode: 'no-cors', body }); } catch (_) { }
+    inp.hidden = true; btn.hidden = true; f.querySelector('.authors-note').hidden = true; f.querySelector('.authors-done').hidden = false;
+  });
+})();
