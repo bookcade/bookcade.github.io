@@ -13,6 +13,7 @@
 <link rel="icon" href="../../favicon.svg">
 <style>
 @font-face{font-family:Literata;src:url(../../fonts/literata-opsz-normal.woff2) format('woff2');font-weight:200 900;font-display:swap}
+@font-face{font-family:Literata;src:url(../../fonts/literata-opsz-italic.woff2) format('woff2');font-weight:200 900;font-style:italic;font-display:swap}
 @font-face{font-family:Schibsted;src:url(../../fonts/schibsted-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
 :root{--ink:#15172b;--mut:#565a70;--line:#dadde4;--bg:#f7f8f5;--card:#fdfdfb;--acc:#2440d9;--good:#1e7a4a;--bad:#b3362c}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Schibsted,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -22,7 +23,7 @@ header{padding:12px 16px 6px;max-width:1100px;margin:0 auto;display:flex;align-i
 header small{color:var(--mut);font-size:12px}
 .wrap{max-width:1100px;margin:0 auto;padding:6px 12px 40px;display:grid;gap:14px}
 @media(min-width:900px){.wrap{grid-template-columns:420px 1fr;align-items:start}.stage{position:sticky;top:10px}}
-.stage{position:relative;background:#3a2416;border-radius:16px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;aspect-ratio:9/14;max-height:80vh;width:100%;margin:0 auto}
+.stage{position:relative;background:#D8A86F;border-radius:16px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;aspect-ratio:9/14;max-height:80vh;width:100%;margin:0 auto}
 canvas{display:block;width:100%;height:100%}
 .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(10,24,40,.72);color:#fff;gap:10px}
 .over[hidden]{display:none}.over h2{margin:0;font-size:22px}.over p{margin:0;max-width:300px;color:#d7e2f0;font-size:14px}
@@ -49,6 +50,27 @@ canvas{display:block;width:100%;height:100%}
   .readcta{display:block;font-size:18px;padding:15px 26px;margin:2px auto 12px;max-width:280px;text-align:center;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:readpulse 2.4s ease-in-out 1.2s 2}
   @keyframes readpulse{50%{transform:scale(1.05)}}
   @media (prefers-reduced-motion:reduce){.readcta{animation:none}}
+  /* level cards in the house style: paper card, ink text, one serif for story, one sans for rules */
+  .over{background:rgba(27,23,38,.62);padding:16px}
+  .over .panel{background:#F7EFDD;color:#1B1726;border:2.5px solid #1B1726;border-radius:18px;padding:20px 18px 18px;width:100%;max-width:320px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 6px 0 #1B1726}
+  .over .panel h2{font:800 24px/1.15 Schibsted,system-ui,sans-serif;margin:0;color:#1B1726}
+  .over .panel p{color:#1B1726;max-width:none}
+  .over .panel .kicker{font:700 14px/1 Schibsted,system-ui,sans-serif;color:#5A5470;margin:0}
+  .over .panel .sub{font:600 16px Schibsted,system-ui,sans-serif;color:#5A5470}
+  .over .panel .story{font:italic 500 17px/1.4 Literata,Georgia,serif;margin:0}
+  .over .panel .ask{font:italic 500 16px/1.4 Literata,Georgia,serif;color:#5A5470}
+  .over .panel .rules{list-style:none;margin:2px 0;padding:0;text-align:left;width:100%;display:grid;gap:8px}
+  .over .panel .rules li{font:600 16px/1.35 Schibsted,system-ui,sans-serif;background:#fff;border:2px solid #1B1726;border-radius:12px;padding:9px 12px}
+  .over .panel .new{display:inline-block;background:#1B1726;color:#F7EFDD;font:800 11px/1 Schibsted,system-ui,sans-serif;padding:4px 7px;border-radius:6px;vertical-align:2px;margin-right:4px}
+  .over .panel .goal{font:700 16px Schibsted,system-ui,sans-serif;display:flex;align-items:center;gap:8px}
+  .over .panel .gc{width:18px;height:18px;border-radius:50%;background:#FFC531;border:2px solid #1B1726;display:inline-block}
+  .over .panel .btn{font:800 16px Schibsted,system-ui,sans-serif;border:2.5px solid #1B1726;background:#fff;color:#1B1726;box-shadow:0 3px 0 #1B1726}
+  .over .panel .btn.pri{background:#1B1726;color:#F7EFDD;padding:13px 28px}
+  .over .panel .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .over .panel .prologue{font:italic 500 17px/1.5 Literata,Georgia,serif;color:#1B1726;margin:0}
+  .over .panel .prologue p{color:#1B1726}
+  .over .panel .map{color:#1B1726;font:800 16px Schibsted,system-ui,sans-serif}
+  .over .panel .map svg{box-shadow:0 4px 0 #1B1726}
 </style>
 </head>
 <body class="shared">
