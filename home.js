@@ -26,6 +26,7 @@
       var okQ = !q || (c.dataset.search || '').indexOf(q) >= 0;
       c.hidden = !(okTag && okQ); if (!c.hidden) shown++;
     });
+    document.querySelectorAll('.row').forEach(function (r) { r.hidden = !r.querySelector('.card:not([hidden])'); });
     if (empty) empty.hidden = shown > 0;
   }
   var chips = document.getElementById('chips'), qi = document.getElementById('q');
@@ -35,6 +36,18 @@
     tag = b.dataset.tag; apply();
   });
   if (qi) qi.addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); apply(); });
+
+  // sort each book's row by chapter (story order) or popularity
+  document.querySelectorAll('.sort-by').forEach(function (sel) {
+    sel.addEventListener('change', function () {
+      var grid = sel.closest('.row').querySelector('.grid'), k = sel.value;
+      var list = Array.prototype.slice.call(grid.children);
+      list.sort(function (a, b) {
+        return k === 'pop' ? (+b.dataset.pop - +a.dataset.pop) || (+a.dataset.ch - +b.dataset.ch) : (+a.dataset.ch - +b.dataset.ch);
+      });
+      list.forEach(function (c) { grid.appendChild(c); });
+    });
+  });
 
   // share the featured game
   var sb = document.getElementById('shareF'), note = document.getElementById('toastF');
