@@ -25,7 +25,7 @@
   <span class="bar-end"></span>
 </header>
 
-<nav class="chips" id="chips" aria-label="Filter games"><button class="chip" type="button" data-tag="All" aria-pressed="true">All</button><button class="chip" type="button" data-tag="Adventure" aria-pressed="false">Adventure</button><button class="chip" type="button" data-tag="Pirates" aria-pressed="false">Pirates</button><button class="chip" type="button" data-tag="Serving" aria-pressed="false">Serving</button><button class="chip" type="button" data-tag="Aiming" aria-pressed="false">Aiming</button></nav>
+<nav class="chips" id="chips" aria-label="Filter games"><button class="chip" type="button" data-tag="All" aria-pressed="true">All</button><button class="chip" type="button" data-tag="Adventure" aria-pressed="false">Adventure</button><button class="chip" type="button" data-tag="Pirates" aria-pressed="false">Pirates</button><button class="chip" type="button" data-tag="Serving" aria-pressed="false">Serving</button><button class="chip" type="button" data-tag="Aiming" aria-pressed="false">Aiming</button><button class="chip" type="button" data-tag="Journey" aria-pressed="false">Journey</button><button class="chip" type="button" data-tag="Running" aria-pressed="false">Running</button></nav>
 
 <main class="page">
   <section class="featured" aria-label="Featured game">
@@ -63,6 +63,21 @@
       <h3>Beach the Hispaniola</h3><p>Chapter 26</p>
     </a></div>
   </section>
+  <section class="row">
+    <div class="row-head">
+      <h2 class="row-title" id="book-1">Around the World in Eighty Days</h2>
+      <label class="sort">Sort by
+        <select class="sort-by" aria-label="Sort Around the World in Eighty Days games by">
+          <option value="ch">Chapter</option>
+          <option value="pop">Popularity</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid" aria-labelledby="book-1"><a class="card" href="play/80-days/" data-ch="1" data-pop="3" data-tags="Adventure|Journey|Running" data-search="around the world around the world in eighty days jules verne adventure journey running">
+      <div class="thumb"><img src="media/80-days.jpg" alt="" loading="lazy"><video src="media/80-days.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="badge">6+ min</span></div>
+      <h3>Around the World</h3><p>Chapters 1–21</p>
+    </a></div>
+  </section>
   <p class="empty" id="empty" hidden>No games match that yet.</p>
   <section class="authors" aria-labelledby="authors-h">
     <div>
@@ -81,7 +96,7 @@
 
 <footer class="foot">
   <span>© 2026 Bookcade</span>
-  <span>Treasure Island by Robert Louis Stevenson is in the public domain.</span>
+  <span>Treasure Island by Robert Louis Stevenson and Around the World in Eighty Days by Jules Verne are in the public domain.</span>
   <a href="terms/">Terms and privacy</a>
 </footer>
 <script src="home.js" defer></script>
